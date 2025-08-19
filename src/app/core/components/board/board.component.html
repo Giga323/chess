@@ -1,0 +1,16 @@
+<div class="board">
+  <div class="row" *ngFor="let row of cells">
+    <app-cell
+      class="cell"
+      *ngFor="let cell of row"
+      [backgroundTheme]="cell.backgroundTheme"
+      [isSelected]="selectedCell() === cell.position"
+      [isPossibleMove]="possibleMovesCells().includes(cell.position)"
+      [isOccupied]="!!cell.figure"
+    >
+      @if (cell.figure) {
+      <app-figure [figure]="cell.figure"></app-figure>
+      }
+    </app-cell>
+  </div>
+</div>

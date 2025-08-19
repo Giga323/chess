@@ -1,0 +1,21 @@
+<div
+  class="cell-wrapper"
+  [ngClass]="cssClass()"
+  [ngStyle]="{ cursor: isPossibleMove() ? 'pointer' : '' }"
+  (click)="onClick()"
+>
+  <div class="figure">
+    <ng-content></ng-content>
+  </div>
+
+  @if (isOccupied() && isPossibleMove()) {
+  <div class="cell-wrapper__possible-occupied">
+    <div
+      class="cell-wrapper__possible-occupied__inner-circle"
+      [ngClass]="theme"
+    ></div>
+  </div>
+  } @else if (isPossibleMove()) {
+  <div class="cell-wrapper__possible-move"></div>
+  }
+</div>
